@@ -62,7 +62,7 @@ app/
 
 ## Setup
 
-You need PHP 8.1 with the `pdo_mysql` and `intl` extensions, Composer 2, Node.js 22 and MySQL 8.
+You need PHP 8.1 with the `pdo_mysql` extension, Composer 2, Node.js 22 and MySQL 8.
 
 1. Create two databases, one for the app and one for the tests:
 
