@@ -7,7 +7,7 @@
                     <x-badge>{{ $product->type->label() }}</x-badge>
                     @if ($product->isArchived())
                         <x-badge color="amber">Archived</x-badge>
-                    @elseif ($product->isLowOnStock())
+                    @elseif ($product->openLowStockAlert)
                         <x-badge color="red">Low stock</x-badge>
                     @endif
                 </div>

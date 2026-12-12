@@ -27,8 +27,11 @@ final class SaveProduct
                 'reorder_level' => $data->reorderLevel,
             ])->save();
 
-            // A new reorder level can open or resolve an alert on its own.
-            $this->syncLowStockAlert->handle($product);
+            // A changed reorder level can open or resolve an alert on its own. A product that
+            // was just created has no stock yet, which is expected and not worth an alert.
+            if (! $product->wasRecentlyCreated) {
+                $this->syncLowStockAlert->handle($product);
+            }
 
             return $product;
         });

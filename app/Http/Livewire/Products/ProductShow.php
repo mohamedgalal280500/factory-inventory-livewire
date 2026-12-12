@@ -43,6 +43,8 @@ class ProductShow extends Component
 
     public function render(): View
     {
+        $this->product->load('openLowStockAlert');
+
         return view('livewire.products.product-show')
             ->layoutData(['header' => $this->product->name]);
     }

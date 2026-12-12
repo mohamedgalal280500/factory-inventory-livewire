@@ -37,6 +37,8 @@ class ProductPagesTest extends TestCase
             'reorder_level' => 10,
             'quantity_on_hand' => 0,
         ]);
+        // Having no stock yet is normal for a new product, so nobody is alerted.
+        $this->assertDatabaseCount('low_stock_alerts', 0);
     }
 
     public function test_product_input_is_validated(): void
