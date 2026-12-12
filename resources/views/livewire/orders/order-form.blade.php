@@ -55,7 +55,7 @@
                         </div>
 
                         <div class="col-span-5 sm:col-span-3 pt-2 text-right text-sm tabular-nums text-gray-700">
-                            {{ $selected ? App\Support\Money::format($selected->price_cents * max(0, (int) $line['quantity'])) : '—' }}
+                            {{ $selected ? App\Support\Money::format($lineTotals[$index]) : '—' }}
                         </div>
 
                         <div class="col-span-3 sm:col-span-1 pt-2 text-right">

@@ -73,6 +73,18 @@ class OrderPagesTest extends TestCase
         $this->assertDatabaseCount('orders', 0);
     }
 
+    public function test_an_absurd_quantity_is_rejected_without_breaking_the_price_preview(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $product = Product::factory()->create();
+
+        Livewire::test(OrderForm::class)
+            ->set('lines.0.product_id', (string) $product->id)
+            ->set('lines.0.quantity', str_repeat('9', 30))
+            ->call('save')
+            ->assertHasErrors(['lines.0.quantity']);
+    }
+
     public function test_a_draft_can_be_edited_and_lines_removed(): void
     {
         $this->actingAs(User::factory()->create());

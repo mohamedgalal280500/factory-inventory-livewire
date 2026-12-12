@@ -22,11 +22,6 @@ class OrderStatusChange extends Model
         'to_status' => OrderStatus::class,
     ];
 
-    public function order(): BelongsTo
-    {
-        return $this->belongsTo(Order::class);
-    }
-
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

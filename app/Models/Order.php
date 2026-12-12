@@ -48,11 +48,6 @@ class Order extends Model
         return $this->hasMany(OrderStatusChange::class);
     }
 
-    public function stockMovements(): HasMany
-    {
-        return $this->hasMany(StockMovement::class);
-    }
-
     /**
      * Derived from the id, so two orders can never be given the same number.
      */

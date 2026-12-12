@@ -26,6 +26,8 @@ class OrderForm extends Component
 
     private const MAX_LINES = 50;
 
+    private const MAX_QUANTITY = 1000000;
+
     public Order $order;
 
     public string $customerId = '';
@@ -97,11 +99,13 @@ class OrderForm extends Component
     public function render(): View
     {
         $products = $this->orderableProducts();
+        $lineTotals = $this->lineTotals($products);
 
         return view('livewire.orders.order-form', [
             'customers' => Customer::query()->orderBy('name')->get(['id', 'name']),
             'products' => $products,
-            'totalCents' => $this->totalCents($products),
+            'lineTotals' => $lineTotals,
+            'totalCents' => array_sum($lineTotals),
         ])->layoutData(['header' => $this->order->exists ? "Edit {$this->order->number}" : 'New order']);
     }
 
@@ -121,7 +125,7 @@ class OrderForm extends Component
                 'distinct',
                 Rule::exists('products', 'id')->where('type', ProductType::FinishedGood->value)->whereNull('archived_at'),
             ],
-            'lines.*.quantity' => ['required', 'integer', 'between:1,1000000'],
+            'lines.*.quantity' => ['required', 'integer', 'between:1,'.self::MAX_QUANTITY],
         ];
     }
 
@@ -164,14 +168,18 @@ class OrderForm extends Component
     }
 
     /**
-     * A preview while typing. The saved total is always worked out by SaveDraftOrder.
+     * A preview in cents while typing. SaveDraftOrder works out the totals that are saved.
+     * Quantities are capped here because they have not been validated yet.
      *
      * @param  Collection<int, Product>  $products
+     * @return array<int, int>
      */
-    private function totalCents(Collection $products): int
+    private function lineTotals(Collection $products): array
     {
-        return (int) collect($this->lines)->sum(
-            fn (array $line): int => ($products->get((int) $line['product_id'])?->price_cents ?? 0) * max(0, (int) $line['quantity']),
+        return array_map(
+            fn (array $line): int => ($products->get((int) $line['product_id'])?->price_cents ?? 0)
+                * min(max(0, (int) $line['quantity']), self::MAX_QUANTITY),
+            $this->lines,
         );
     }
 }
