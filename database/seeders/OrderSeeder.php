@@ -72,7 +72,7 @@ class OrderSeeder extends Seeder
             $steps = array_search($finalStatus, self::WORKFLOW, true);
 
             foreach ($steps === false ? [] : array_slice(self::WORKFLOW, 0, $steps + 1) as $step) {
-                Carbon::setTestNow(now()->addHours(5));
+                Carbon::setTestNow(now()->addHours(2));
                 $transitionOrder->handle($order, OrderStatus::from($step), $operator);
             }
         }

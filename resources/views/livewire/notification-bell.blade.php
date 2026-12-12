@@ -8,7 +8,7 @@
         @endif
     </button>
 
-    <div x-show="open" style="display: none;" class="absolute right-0 mt-2 w-80 bg-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5 z-50">
+    <div x-show="open" style="display: none;" class="absolute right-0 mt-2 w-72 sm:w-80 bg-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5 z-50">
         <div class="flex items-center justify-between px-4 py-3 border-b border-gray-100">
             <span class="text-sm font-semibold text-gray-900">Low-stock alerts</span>
             @if ($unreadCount > 0)
