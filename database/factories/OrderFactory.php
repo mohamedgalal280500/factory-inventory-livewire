@@ -19,6 +19,7 @@ class OrderFactory extends Factory
             'customer_id' => Customer::factory(),
             'created_by' => User::factory(),
             'status' => OrderStatus::Draft,
+            'total_cents' => 0,
         ];
     }
 
